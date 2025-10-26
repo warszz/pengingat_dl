@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Deadline Reminder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📚 Academic Reminder</h1>
+                <p>Kelola deadline tugas kampus dengan mudah</p>
+            </div>
+            <button id="themeToggle" class="theme-toggle">🌙</button>
+        </header>
+
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Tugas</h3>
+                <span id="totalTasks">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Deadline Minggu Ini</h3>
+                <span id="weekDeadlines">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Sedang Dikerjakan</h3>
+                <span id="inProgress">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Selesai</h3>
+                <span id="completedTasks">0</span>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-section">
+            <h2>Tambah Tugas Baru</h2>
+            <form id="taskForm" class="task-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="taskName">Nama Tugas *</label>
+                        <input type="text" id="taskName" required placeholder="Contoh: Laporan Praktikum Fisika">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseName">Mata Kuliah *</label>
+                        <input type="text" id="courseName" required placeholder="Contoh: Fisika Dasar">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskCategory">Kategori</label>
+                        <select id="taskCategory">
+                            <option value="tugas">Tugas</option>
+                            <option value="quiz">Quiz</option>
+                            <option value="uts">UTS</option>
+                            <option value="uas">UAS</option>
+                            <option value="proyek">Proyek</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deadline">Deadline *</label>
+                        <input type="datetime-local" id="deadline" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="priority">Prioritas</label>
+                        <select id="priority">
+                            <option value="low">Rendah</option>
+                            <option value="medium">Sedang</option>
+                            <option value="high">Tinggi</option>
+                            <option value="urgent">Sangat Mendesak</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="pending">Belum Dikerjakan</option>
+                            <option value="progress">Sedang Dikerjakan</option>
+                            <option value="completed">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="description">Deskripsi</label>
+                    <textarea id="description" placeholder="Tambahkan deskripsi tugas..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Simpan Tugas</button>
+                    <button type="button" id="clearForm" class="btn-secondary">Bersihkan Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="filters-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari tugas atau mata kuliah...">
+                <span>🔍</span>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="pending">Belum Dikerjakan</button>
+                <button class="filter-btn" data-filter="progress">Sedang Dikerjakan</button>
+                <button class="filter-btn" data-filter="completed">Selesai</button>
+                <select id="priorityFilter">
+                    <option value="">Semua Prioritas</option>
+                    <option value="urgent">Sangat Mendesak</option>
+                    <option value="high">Tinggi</option>
+                    <option value="medium">Sedang</option>
+                    <option value="low">Rendah</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-section">
+            <h2>Daftar Tugas</h2>
+            <div id="tasksList" class="tasks-grid">
+                <!-- Tasks will be loaded here -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>📝 Belum ada tugas. Yuk tambahkan tugas pertama kamu!</p>
+            </div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="upcoming-section">
+            <h2>⏰ Deadline Mendatang (3 Hari)</h2>
+            <div id="upcomingList" class="upcoming-list">
+                <!-- Upcoming deadlines will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Tugas</h2>
+            <form id="editForm">
+                <!-- Form will be populated by JavaScript -->
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
